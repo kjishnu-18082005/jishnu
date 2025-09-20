@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real Time Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .clock {
+      text-align: center;
+      background: rgba(0,0,0,0.6);
+      padding: 30px 60px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+    }
+    #time {
+      font-size: 70px;
+      font-weight: bold;
+      color: #00eaff;
+      text-shadow: 0 0 15px rgba(0, 234, 255, 0.7);
+    }
+    #date {
+      margin-top: 15px;
+      font-size: 22px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="clock">
+    <div id="time">--:--:--</div>
+    <div id="date">Loading...</div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      let h = now.getHours().toString().padStart(2, '0');
+      let m = now.getMinutes().toString().padStart(2, '0');
+      let s = now.getSeconds().toString().padStart(2, '0');
+
+      document.getElementById('time').textContent = `${h}:${m}:${s}`;
+      document.getElementById('date').textContent = now.toDateString();
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // initial call
+  </script>
+</body>
+</html>
